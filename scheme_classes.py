@@ -27,16 +27,32 @@ class Frame:
 
     def define(self, symbol, value):
         """Define Scheme SYMBOL to have VALUE."""
+        # Implemented by: Dhruva Srinivas
         # BEGIN PROBLEM 1
-        "*** YOUR CODE HERE ***"
+
+        self.bindings[symbol] = value
+
         # END PROBLEM 1
 
     def lookup(self, symbol):
         """Return the value bound to SYMBOL. Errors if SYMBOL is not found."""
+        # Implemented by: Dhruva Srinivas
+
         # BEGIN PROBLEM 1
-        "*** YOUR CODE HERE ***"
+
+        # current frame is the global frame:
+        if self.parent is None:
+            if symbol not in self.bindings:
+                raise SchemeError('unknown identifier: {0}'.format(symbol))
+            else:
+                return self.bindings[symbol]
+        else:
+            if symbol in self.bindings:
+                return self.bindings[symbol]
+            else: # not in current frame, check in parent frame's bindings
+                return self.parent.lookup(symbol)
+
         # END PROBLEM 1
-        raise SchemeError('unknown identifier: {0}'.format(symbol))
 
     def make_child_frame(self, formals, vals):
         """Return a new local frame whose parent is SELF, in which the symbols
@@ -97,7 +113,7 @@ class LambdaProcedure(Procedure):
 
     def __repr__(self):
         return 'LambdaProcedure({0}, {1}, {2})'.format(
-            repr(self.formals), repr(self.body), repr(self.env))
+                repr(self.formals), repr(self.body), repr(self.env))
 
 
 class MuProcedure(Procedure):
@@ -108,7 +124,7 @@ class MuProcedure(Procedure):
             \   ^__^
              \  (oo)\_______
                 (__)\       )\/\
-                    ||----w |
+                        ||----w |
                     ||     ||
     """
 
@@ -123,4 +139,4 @@ class MuProcedure(Procedure):
 
     def __repr__(self):
         return 'MuProcedure({0}, {1})'.format(
-            repr(self.formals), repr(self.body))
+                repr(self.formals), repr(self.body))
