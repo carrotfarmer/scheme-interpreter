@@ -33,8 +33,14 @@ def scheme_eval(expr, env, _=None):  # Optional third argument is ignored
 	if scheme_symbolp(first) and first in scheme_forms.SPECIAL_FORMS:
 		return scheme_forms.SPECIAL_FORMS[first](rest, env)
 	else:
+		# Implemented by: Dhruva Srinivas
 		# BEGIN PROBLEM 3
-		"*** YOUR CODE HERE ***"
+
+		procedure = scheme_eval(first, env)
+		evaluated_list = rest.map(lambda operand: scheme_eval(operand, env))
+
+		return scheme_apply(procedure, evaluated_list, env)
+
 		# END PROBLEM 3
 
 
