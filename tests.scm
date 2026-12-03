@@ -9,7 +9,19 @@
 ;;; ********************************
 ;;; *** Add your own tests here! (Optional) ***
 ;;; ********************************
+(or #f 0 7)
+; expect 0
 
+(and #f skipped-operand)
+; expect #f
+
+(cond (#f 10) (42) (else 20))
+; expect 42
+
+(let ((x 10))
+  (let ((x 2) (y x))
+     y))
+ ; expect 10
 ;;; These are examples from several sections of "The Structure
 ;;; and Interpretation of Computer Programs" by Abelson and Sussman.
 
