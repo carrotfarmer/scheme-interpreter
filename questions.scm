@@ -17,8 +17,9 @@
 
   (helper 0 s)
   ; END PROBLEM 15
-);; Problem 16
+)
 
+;; Problem 16
 ;; Merge two lists LIST1 and LIST2 according to INORDER? and return
 ;; the merged lists.
 (define (merge inorder? list1 list2)
