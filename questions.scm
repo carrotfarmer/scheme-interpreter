@@ -23,14 +23,16 @@
 ;; Merge two lists LIST1 and LIST2 according to INORDER? and return
 ;; the merged lists.
 (define (merge inorder? list1 list2)
-  ; BEGIN PROBLEM 16d
+  ; Implemented by: Aaron Cosme
+  ; BEGIN PROBLEM 16
   (cond ((null? list1) list2)
         ((null? list2) list1)
-        ((ordered? (car list1) (car list2))
-         (cons (car list1) (merge inordered? (cdr list1) list2)))
+        ((inorder? (car list1) (car list2))
+         (cons (car list1)
+               (merge inorder? (cdr list1) list2)))
         (else
-         (cons (car list2) (merge inordered? list1 (cdr list2))))))
-  )
+         (cons (car list2)
+               (merge inorder? list1 (cdr list2))))))
   ; END PROBLEM 16
 
 

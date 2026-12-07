@@ -36,6 +36,7 @@ def do_define_form(expressions, env):
     if scheme_symbolp(signature):
         # assigning a name to a value e.g. (define x (+ 1 2))
         validate_form(expressions, 2, 2)  # Checks that expressions is a list of length exactly 2
+        # Implemented by: Aaron Cosme
         # BEGIN PROBLEM 4
         value = scheme_eval(expressions.rest.first, env)
         env.define(signature, value)
@@ -43,6 +44,7 @@ def do_define_form(expressions, env):
         # END PROBLEM 4
     elif isinstance(signature, Pair) and scheme_symbolp(signature.first):
         # defining a named procedure e.g. (define (f x y) (+ x y))
+        # Implemented by: Justin Kuang
         # BEGIN PROBLEM 10
         procedure = do_lambda_form(Pair(signature.rest, expressions.rest), env)
         env.define(signature.first, procedure)
@@ -61,6 +63,7 @@ def do_quote_form(expressions, env):
     Pair('+', Pair('x', Pair(2, nil)))
     """
     validate_form(expressions, 1, 1)
+    # Implemented by: Aaron Cosme
     # BEGIN PROBLEM 5
     return expressions.first
     # END PROBLEM 5
@@ -89,6 +92,7 @@ def do_lambda_form(expressions, env):
     validate_form(expressions, 2)
     formals = expressions.first
     validate_formals(formals)
+    # Implemented by: Justin Kuang
     # BEGIN PROBLEM 7
     return LambdaProcedure(formals, expressions.rest, env)
     # END PROBLEM 7
@@ -124,6 +128,7 @@ def do_and_form(expressions, env):
     4
     False
     """
+    # Implemented by: Khang Ninh
     # BEGIN PROBLEM 12
     if expressions is nil:
         return True
@@ -150,6 +155,7 @@ def do_or_form(expressions, env):
     2
     6
     """
+    # Implemented by: Khang Ninh
     # BEGIN PROBLEM 12
     if expressions is nil:
         return False
@@ -178,6 +184,7 @@ def do_cond_form(expressions, env):
         else:
             test = scheme_eval(clause.first, env)
         if is_scheme_true(test):
+            # Implemented by: Khang Ninh
             # BEGIN PROBLEM 13
             if clause.rest is nil:
                 return test
@@ -206,6 +213,7 @@ def make_let_frame(bindings, env):
     if not scheme_listp(bindings):
         raise SchemeError('bad bindings list in let form')
     names = vals = nil
+    # Implemented by: Khang Ninh
     # BEGIN PROBLEM 14
     while bindings is not nil:
         binding = bindings.first
@@ -270,6 +278,7 @@ def do_mu_form(expressions, env):
     validate_form(expressions, 2)
     formals = expressions.first
     validate_formals(formals)
+    # Implemented by: Justin Kuang
     # BEGIN PROBLEM 11
     return MuProcedure(formals, expressions.rest)
     # END PROBLEM 11

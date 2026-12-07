@@ -71,6 +71,7 @@ def scheme_apply(procedure, args, env):
 		# END PROBLEM 2
 
 	elif isinstance(procedure, LambdaProcedure):
+		# Implemented by: Justin Kuang
 		# BEGIN PROBLEM 9
 		call_frame = procedure.env.make_child_frame(procedure.formals, args)
 		return eval_all(procedure.body, call_frame)
@@ -78,6 +79,7 @@ def scheme_apply(procedure, args, env):
 		# END PROBLEM 9
 
 	elif isinstance(procedure, MuProcedure):
+		# Implemented by: Justin Kuang
 		# BEGIN PROBLEM 11
 		call_frame = env.make_child_frame(procedure.formals, args)
 		return eval_all(procedure.body, call_frame)
@@ -101,6 +103,7 @@ def eval_all(expressions, env):
 	>>> eval_all(read_line("((define x 2) x)"), create_global_frame())
 	2
 	"""
+	# Implemented by: Aaron Cosme
 	# BEGIN PROBLEM 6
 	result = None
 	while expressions is not nil:
