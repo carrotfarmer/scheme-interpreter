@@ -6,12 +6,18 @@
 ;; Problem 15
 ;; Returns a list of two-element lists
 (define (enumerate s)
+  ; Implemented by: Dhruva Srinivas
   ; BEGIN PROBLEM 15
-  'replace-this-line
-  )
-  ; END PROBLEM 15
+  (define (helper index s)
+    (cond
+      ((null? s) '())
+      (else
+        (cons (list index (car s))
+              (helper (+ index 1) (cdr s))))))
 
-;; Problem 16
+  (helper 0 s)
+  ; END PROBLEM 15
+);; Problem 16
 
 ;; Merge two lists LIST1 and LIST2 according to INORDER? and return
 ;; the merged lists.
